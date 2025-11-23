@@ -11,7 +11,9 @@ import (
 )
 
 func main() {
-	cfg := redovalnica.DefaultConfig()
+	var stOcen int64 = 6
+	var minOcena int64 = 0
+	var maxOcena int64 = 10
 
 	cmd := &cli.Command{
 		Name:  "redovalnica",
@@ -21,22 +23,27 @@ func main() {
 				Name:        "stOcen",
 				Usage:       "Najmanjše število ocen potrebnih za pozitivno oceno",
 				Value:       6,
-				Destination: &cfg.StOcen,
+				Destination: &stOcen,
 			},
 			&cli.IntFlag{
 				Name:        "minOcena",
 				Usage:       "Najmanjša možna ocena",
 				Value:       0,
-				Destination: &cfg.MinOcena,
+				Destination: &minOcena,
 			},
 			&cli.IntFlag{
 				Name:        "maxOcena",
 				Usage:       "Največja možna ocena",
 				Value:       10,
-				Destination: &cfg.MaxOcena,
+				Destination: &maxOcena,
 			},
 		},
 		Action: func(ctx context.Context, cmd *cli.Command) error {
+			cfg := redovalnica.Config{
+				StOcen:   int(stOcen),
+				MinOcena: int(minOcena),
+				MaxOcena: int(maxOcena),
+			}
 			return run(cfg)
 		},
 	}
